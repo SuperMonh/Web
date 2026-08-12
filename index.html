@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUPERMONH | Portfolio Nghệ sĩ Guitar, Gia sư & Barista Chuyên nghiệp</title>
+  <meta name="description" content="Portfolio thương hiệu cá nhân của SUPERMONH - Chuyên gia biểu diễn Guitar, Giảng dạy nhạc cụ và Dịch vụ Barista / Tư vấn Quầy bar chuyên nghiệp.">
+  <link rel="icon" href="home/logo.jpg" type="image/jpeg">
+  
+  <!-- Phosphor Icons for premium icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400&display=swap');
+
+    :root {
+      /* Colors */
+      --bg-base: #02000D;
+      --bg-card: rgba(25, 13, 38, 0.45);
+      --bg-card-hover: rgba(44, 25, 64, 0.55);
+      --color-primary: #593273;
+      --color-primary-glow: rgba(89, 50, 115, 0.5);
+      --color-accent: #D9B18F;
+      --color-accent-glow: rgba(217, 177, 143, 0.35);
+      --color-text-primary: #FFFFFF;
+      --color-text-secondary: #E4D9D2;
+      --color-text-muted: #A19B96;
+      --border-glass: rgba(217, 177, 143, 0.12);
+      --border-glass-hover: rgba(217, 177, 143, 0.35);
+      --purple-gradient: linear-gradient(135deg, #190D26 0%, #2C1940 100%);
+      --gold-gradient: linear-gradient(135deg, #D9B18F 0%, #B38E6D 100%);
+      --glow-shadow: 0 0 20px rgba(89, 50, 115, 0.4);
+      --gold-glow-shadow: 0 0 15px rgba(217, 177, 143, 0.2);
+
+      /* Fonts */
+      --font-display: 'Cormorant Garamond', serif;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Montserrat', sans-serif;
+
+      /* Transitions */
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.2s ease;
+    }
+
+    /* Base Reset & Styling */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--color-text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-card);
+      border-radius: 4px;
+      border: 2px solid var(--bg-base);
+      transition: var(--transition-smooth);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-accent);
+    }
+
+    /* Interactive custom cursor */
+    .custom-cursor {
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--color-accent);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+      mix-blend-mode: difference;
+      display: block;
+    }
+
+    .custom-cursor-dot {
+      width: 4px;
+      height: 4px;
+      background-color: var(--color-accent);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      box-shadow: 0 0 10px var(--color-accent);
+      display: block;
+    }
+
+    /* Cursor scale on links hover */
+    .custom-cursor.hovered {
+      width: 50px;
+      height: 50px;
+      background-color: rgba(217, 177, 143, 0.1);
+      border-color: var(--color-accent);
+    }
+
+    /* Canvas Background */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Glowing Aura Overlay */
+    .aura-glow {
+      position: fixed;
+      top: 20%;
+      left: 30%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, var(--color-primary-glow) 0%, rgba(2, 0, 13, 0) 70%);
+      z-index: -2;
+      pointer-events: none;
+      filter: blur(100px);
+      animation: float-aura 15s infinite alternate ease-in-out;
+    }
+
+    @keyframes float-aura {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(10%, -10%) scale(1.2); }
+    }
+
+    /* Header & Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(2, 0, 13, 0.65);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(217, 177, 143, 0.08);
+      transition: var(--transition-smooth);
+    }
+
+    header.scrolled {
+      padding: 1rem 4rem;
+      background: rgba(2, 0, 13, 0.9);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+    }
+
+    .logo-image {
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--color-accent);
+      box-shadow: var(--gold-glow-shadow);
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+
+    .logo-container:hover .logo-image {
+      transform: rotate(360deg);
+      box-shadow: 0 0 20px var(--color-accent);
+    }
+
+    .logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-text-primary);
+      background: linear-gradient(135deg, #FFFFFF 30%, var(--color-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--color-text-secondary);
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      position: relative;
+      padding: 0.3rem 0;
+      transition: var(--transition-fast);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--color-accent);
+      transition: var(--transition-smooth);
+    }
+
+    nav a:hover {
+      color: var(--color-accent);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      color: var(--bg-base);
+      background: var(--gold-gradient);
+      padding: 0.7rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      border: 1px solid transparent;
+      box-shadow: var(--gold-glow-shadow);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-cta:hover {
+      background: transparent;
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      box-shadow: 0 0 25px rgba(217, 177, 143, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Sections General */
+    section {
+      padding: 8rem 10% 4rem;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .section-title h2 {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--color-text-primary);
+      text-transform: uppercase;
+    }
+
+    .section-title h2 span {
+      color: var(--color-accent);
+      text-shadow: 0 0 10px rgba(217, 177, 143, 0.2);
+    }
+
+    .section-title::after {
+      content: 'S';
+      font-family: var(--font-display);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 5rem;
+      color: rgba(217, 177, 143, 0.03);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding-top: 8rem;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .hero-logo-box {
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      animation: pulse-glow 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulse-glow {
+      0% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(89, 50, 115, 0.3)); }
+      100% { transform: scale(1.03); filter: drop-shadow(0 0 30px rgba(217, 177, 143, 0.4)); }
+    }
+
+    .hero-logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid var(--color-accent);
+      padding: 5px;
+      background: var(--bg-card);
+      object-fit: cover;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(180deg, #FFFFFF 40%, var(--color-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 20px rgba(89, 50, 115, 0.3));
+    }
+
+    .hero-description {
+      max-width: 600px;
+      color: var(--color-text-secondary);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 3rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    /* Hero visual - Displaying the custom stage image in full height & sharp */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: float-image 6s infinite ease-in-out;
+    }
+
+    @keyframes float-image {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+
+    .hero-img-frame {
+      position: relative;
+      border-radius: 24px;
+      padding: 10px;
+      background: rgba(25, 13, 38, 0.45);
+      border: 2px solid var(--color-accent);
+      box-shadow: var(--gold-glow-shadow), 0 20px 50px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      max-width: 400px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .hero-perf-img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+      object-fit: cover;
+      filter: contrast(105%) brightness(100%);
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-primary {
+      color: var(--bg-base);
+      background: var(--gold-gradient);
+      box-shadow: var(--gold-glow-shadow);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      box-shadow: 0 0 30px rgba(217, 177, 143, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      color: var(--color-text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--color-accent);
+      transform: translateY(-3px);
+    }
+
+    /* Services Section */
+    .works-filter {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      color: var(--color-text-secondary);
+      padding: 0.6rem 1.6rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(8px);
+      transition: var(--transition-smooth);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--color-accent);
+      color: var(--bg-base);
+      border-color: var(--color-accent);
+      box-shadow: var(--gold-glow-shadow);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      backdrop-filter: blur(16px);
+      transition: var(--transition-smooth);
+    }
+
+    .work-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(135deg, var(--border-glass), transparent 50%, rgba(217, 177, 143, 0.05));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+
+    .work-img-wrapper {
+      height: 250px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .work-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 0, 13, 0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .work-card:hover .work-overlay {
+      opacity: 1;
+    }
+
+    .work-card:hover .work-img-wrapper img {
+      transform: scale(1.1);
+      filter: blur(2px);
+    }
+
+    .work-btn {
+      background: transparent;
+      border: 1px solid var(--color-accent);
+      color: var(--color-accent);
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      box-shadow: var(--gold-glow-shadow);
+      transition: var(--transition-smooth);
+    }
+
+    .work-btn:hover {
+      background: var(--color-accent);
+      color: var(--bg-base);
+    }
+
+    .work-info {
+      padding: 1.8rem;
+    }
+
+    .work-category {
+      font-size: 0.8rem;
+      color: var(--color-accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+
+    .work-desc {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-glass-hover);
+      box-shadow: 0 20px 40px rgba(89, 50, 115, 0.15);
+    }
+
+    /* About / Philosophy Section */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-visual-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, var(--color-primary-glow) 0%, transparent 60%);
+      filter: blur(40px);
+      animation: pulse-bg 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulse-bg {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      100% { transform: scale(1.1); opacity: 0.9; }
+    }
+
+    .about-logo-frame {
+      position: relative;
+      z-index: 1;
+      padding: 1.5rem;
+      border-radius: 50%;
+      border: 1px solid var(--border-glass);
+      background: rgba(25, 13, 38, 0.4);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .about-logo-img {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      border: 2px solid var(--color-accent);
+      object-fit: cover;
+      box-shadow: var(--gold-glow-shadow);
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .about-tag {
+      color: var(--color-accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .about-title {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .about-title span {
+      color: var(--color-accent);
+    }
+
+    .about-description {
+      color: var(--color-text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .about-highlight {
+      border-left: 2px solid var(--color-accent);
+      padding-left: 1.5rem;
+      margin: 1rem 0;
+      font-style: italic;
+      color: var(--color-text-primary);
+      font-size: 1.1rem;
+    }
+
+    /* Gallery Section styles */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .gallery-item {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 0, 13, 0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-zoom {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--color-accent);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--color-accent);
+      font-size: 1.2rem;
+      transition: var(--transition-smooth);
+      background: rgba(2, 0, 13, 0.4);
+    }
+
+    .gallery-zoom:hover {
+      background: var(--color-accent);
+      color: var(--bg-base);
+      box-shadow: var(--gold-glow-shadow);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 0, 13, 0.95);
+      z-index: 10000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 12px;
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .lightbox.show .lightbox-content {
+      transform: scale(1);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 3rem;
+      font-size: 3rem;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .lightbox-close:hover {
+      color: var(--color-accent);
+    }
+
+    /* Contact Section */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 30px;
+      padding: 4rem;
+      backdrop-filter: blur(20px);
+      position: relative;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .contact-info-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .contact-info-title span {
+      color: var(--color-accent);
+    }
+
+    .contact-info-desc {
+      color: var(--color-text-secondary);
+      font-size: 1rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-glass);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--color-accent);
+      background: rgba(25, 13, 38, 0.4);
+    }
+
+    .contact-item-text {
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+    }
+
+    .contact-item-text a {
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      transition: var(--transition-fast);
+    }
+
+    .contact-item-text a:hover {
+      color: var(--color-accent);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border-glass);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--color-text-secondary);
+      background: transparent;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .social-btn:hover {
+      border-color: var(--color-accent);
+      color: var(--bg-base);
+      background: var(--color-accent);
+      box-shadow: var(--gold-glow-shadow);
+      transform: translateY(-3px);
+    }
+
+    /* Contact Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      position: relative;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    .form-input, .form-textarea {
+      background: rgba(2, 0, 13, 0.5);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      color: var(--color-text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      width: 100%;
+      transition: var(--transition-smooth);
+    }
+
+    .form-textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 15px rgba(217, 177, 143, 0.15);
+      background: rgba(25, 13, 38, 0.6);
+    }
+
+    .form-submit {
+      border: none;
+      cursor: pointer;
+      align-self: flex-start;
+      box-shadow: var(--gold-glow-shadow);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Success Message Popup */
+    .success-popup {
+      position: fixed;
+      bottom: 2rem;
+      right: -300px;
+      background: var(--bg-card);
+      border: 1px solid var(--color-accent);
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--color-accent);
+      box-shadow: var(--glow-shadow);
+      transition: right 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .success-popup.show {
+      right: 2rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 4rem 10%;
+      border-top: 1px solid rgba(217, 177, 143, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(2, 0, 13, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .footer-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--color-accent);
+      object-fit: cover;
+    }
+
+    .footer-logo-text {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--color-accent);
+    }
+
+    .footer-copy {
+      color: var(--color-text-muted);
+      font-size: 0.85rem;
+      font-weight: 300;
+    }
+
+    /* Media Queries for Responsiveness */
+    @media (max-width: 1200px) {
+      header, footer, section {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+      .hero-title {
+        font-size: 4rem;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 8rem;
+        gap: 3rem;
+      }
+      .hero-content {
+        align-items: center;
+        text-align: center;
+      }
+      .about {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+        text-align: center;
+      }
+      .about-highlight {
+        border-left: none;
+        border-top: 2px solid var(--color-accent);
+        padding-left: 0;
+        padding-top: 1rem;
+      }
+      .about-visual {
+        order: -1;
+      }
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+        padding: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem 5%;
+      }
+      nav {
+        display: none;
+      }
+      .hero-title {
+        font-size: 3.2rem;
+      }
+      footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-dot" id="cursor-dot"></div>
+
+  <!-- Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="aura-glow"></div>
+
+  <!-- Header Section -->
+  <header id="header">
+    <a href="#" class="logo-container">
+      <img src="home/logo.jpg" alt="Logo SUPERMONH" class="logo-image">
+      <span class="logo-text">SUPERMONH</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#hero" class="nav-link">Trang chủ</a></li>
+        <li><a href="#services" class="nav-link">Dịch vụ</a></li>
+        <li><a href="#about" class="nav-link">Giới thiệu</a></li>
+        <li><a href="#gallery" class="nav-link">Bộ sưu tập</a></li>
+        <li><a href="#contact" class="nav-link">Liên hệ</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">Liên hệ</a>
+  </header>
+
+  <main>
+    <!-- Hero Section with Split Layout -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <p class="hero-subtitle">Nghệ sĩ nội tâm, nghệ nhân phong cách</p>
+        <h1 class="hero-title">SUPERMONH</h1>
+        <p class="hero-description">
+          Định hình ranh giới giữa nghệ thuật biểu diễn Guitar, giảng dạy chuyên nghiệp và nghệ thuật pha chế Barista đỉnh cao.
+        </p>
+        <div class="hero-buttons">
+          <a href="#services" class="btn btn-primary">Dịch vụ của tôi</a>
+          <a href="#about" class="btn btn-secondary">Giới thiệu</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-frame">
+          <img src="home/hero.jpg" alt="Biểu diễn SUPERMONH" class="hero-perf-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="section-title">
+        <h2>Dịch vụ</h2>
+      </div>
+
+      <div class="works-filter">
+        <button class="filter-btn active" data-filter="all">Tất cả dịch vụ</button>
+        <button class="filter-btn" data-filter="music">Biểu diễn Guitar</button>
+        <button class="filter-btn" data-filter="tutor">Gia sư Guitar</button>
+        <button class="filter-btn" data-filter="barista">Dịch vụ Barista</button>
+      </div>
+
+      <div class="works-grid">
+        <!-- Service 1: Guitar -->
+        <div class="work-card" data-category="music">
+          <div class="work-img-wrapper">
+            <img src="services/guitar.jpg" alt="Biểu diễn Guitar">
+            <div class="work-overlay">
+              <a href="#contact" class="work-btn">Đặt lịch biểu diễn</a>
+            </div>
+          </div>
+          <div class="work-info">
+            <p class="work-category">Âm nhạc & Biểu diễn</p>
+            <h3 class="work-title">Biểu diễn Guitar Liveshow & Studio</h3>
+            <p class="work-desc">Biểu diễn Guitar Acoustic/Electric chuyên nghiệp cho liveshow, sự kiện, phòng trà và thu âm phòng thu.</p>
+          </div>
+        </div>
+
+        <!-- Service 2: Guitar Tutor -->
+        <div class="work-card" data-category="tutor">
+          <div class="work-img-wrapper">
+            <img src="services/tutor.jpg" alt="Gia sư Guitar">
+            <div class="work-overlay">
+              <a href="#contact" class="work-btn">Đăng ký lớp học</a>
+            </div>
+          </div>
+          <div class="work-info">
+            <p class="work-category">Giáo dục</p>
+            <h3 class="work-title">Giảng dạy Guitar</h3>
+            <p class="work-desc">Khóa học Guitar cá nhân hóa từ cơ bản đến nâng cao (Acoustic, Fingerstyle) cho mọi trình độ và lứa tuổi.</p>
+          </div>
+        </div>
+
+        <!-- Service 3: Barista -->
+        <div class="work-card" data-category="barista">
+          <div class="work-img-wrapper">
+            <img src="services/barista.jpg" alt="Dịch vụ Barista">
+            <div class="work-overlay">
+              <a href="#contact" class="work-btn">Thuê Barista</a>
+            </div>
+          </div>
+          <div class="work-info">
+            <p class="work-category">Cà phê & Đồ uống</p>
+            <h3 class="work-title">Barista chuyên nghiệp & Tư vấn</h3>
+            <p class="work-desc">Pha chế Espresso, Latte Art chuyên nghiệp, tư vấn vận hành quầy bar và tối ưu hóa quy trình pha chế cho quán cà phê.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Introduction Section -->
+    <section class="about" id="about">
+      <div class="about-visual">
+        <div class="about-visual-bg"></div>
+        <div class="about-logo-frame">
+          <img src="home/logo.jpg" alt="Giới thiệu SUPERMONH" class="about-logo-img">
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="about-tag">Về tôi</p>
+        <h2 class="about-title">Khám Phá <span>SUPERMONH</span> & Đam Mê</h2>
+        <p class="about-description">
+          Chào bạn, mình là <strong>SUPERMONH</strong> – sinh viên khoa Điện - Điện tử tại trường Đại học Tôn Đức Thắng, đồng thời là một thành viên nhiệt huyết hoạt động tại Câu lạc bộ Guitar G4U. Mang trong mình tinh thần tự do và nhạy bén của một Song Tử (Gemini), mình luôn bị thu hút bởi nghệ thuật và sự sáng tạo không giới hạn.
+        </p>
+        <div class="about-highlight">
+          "Nghệ thuật không chỉ là sở thích, đó là phong cách sống của mình. Dù là những nốt trầm bổng của Guitar, hương vị đậm đà từ tách cafe Barista hay những giai điệu đầy cảm xúc khi ca hát – tất cả đều là cách mình kết nối với thế giới."
+        </div>
+        <p class="about-description">
+          Với tính cách thân thiện, vui vẻ và hòa đồng, mình luôn mong muốn mang lại nguồn năng lượng tích cực cho mọi người xung quanh. Ngoài thời gian dành cho âm nhạc và công việc pha chế, mình còn thích rèn luyện thể thao và tư duy qua các trận đấu bóng rổ sôi động hay những đường cơ billiard đầy kịch tính.
+        </p>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+      <div class="section-title">
+        <h2>Bộ sưu tập</h2>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Preloaded images from gallery folder will appear here dynamically -->
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="contact-container">
+        <div class="contact-info">
+          <h2 class="contact-info-title">Cùng nhau kiến tạo <span>Kiệt tác huyền thoại</span></h2>
+          <p class="contact-info-desc">
+            Bạn cần nghệ sĩ guitar biểu diễn, giáo viên dạy đàn hay barista/tư vấn quầy bar? Hãy liên hệ ngay với tôi.
+          </p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="ph ph-envelope-simple"></i></div>
+              <div class="contact-item-text"><a href="mailto:minhlatui1365@gmail.com">minhlatui1365@gmail.com</a></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="ph ph-phone"></i></div>
+              <div class="contact-item-text"><a href="tel:0386168082">0386 168 082</a></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="ph ph-map-pin"></i></div>
+              <div class="contact-item-text">Sài Gòn, Việt Nam</div>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="https://www.instagram.com/supermonh_" class="social-btn" target="_blank" rel="noopener noreferrer"><i class="ph ph-instagram-logo"></i></a>
+            <a href="https://www.tiktok.com/@quangminh1365" class="social-btn" target="_blank" rel="noopener noreferrer"><i class="ph ph-tiktok-logo"></i></a>
+            <a href="https://www.facebook.com/quang.minh.57517" class="social-btn" target="_blank" rel="noopener noreferrer"><i class="ph ph-facebook-logo"></i></a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name" class="form-label">Họ và tên</label>
+            <input type="text" id="name" class="form-input" placeholder="Nguyen Van A" required>
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Địa chỉ email</label>
+            <input type="email" id="email" class="form-input" placeholder="name@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="subject" class="form-label">Dịch vụ yêu cầu</label>
+            <select id="subject" class="form-input" style="background: rgba(2, 0, 13, 0.5); color: var(--color-text-secondary); border: 1px solid var(--border-glass);" required>
+              <option value="" disabled selected>Chọn dịch vụ</option>
+              <option value="Guitar Performance" style="background: var(--bg-base);">Biểu diễn Guitar</option>
+              <option value="Guitar Lessons" style="background: var(--bg-base);">Khóa học Guitar</option>
+              <option value="Barista / Coffee Consulting" style="background: var(--bg-base);">Barista & Tư vấn quầy bar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message" class="form-label">Lời nhắn của bạn</label>
+            <textarea id="message" class="form-textarea" placeholder="Chi tiết dự án hoặc yêu cầu của bạn..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Gửi yêu cầu</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img class="lightbox-content" id="lightboxImg">
+  </div>
+
+  <!-- Success Popup -->
+  <div class="success-popup" id="successPopup">
+    <i class="ph ph-check-circle" style="font-size: 1.5rem;"></i>
+    <span>Gửi yêu cầu thành công!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#" class="footer-logo">
+      <img src="home/logo.jpg" alt="Logo chân trang SUPERMONH" class="footer-logo-img">
+      <span class="footer-logo-text">SUPERMONH</span>
+    </a>
+    <p class="footer-copy">&copy; 2026 SUPERMONH. Bảo lưu mọi quyền. Được thiết kế với giao diện Premium UI.</p>
+  </footer>
+
+  <script>
+    // Interactive Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const cursorDot = document.getElementById('cursor-dot');
+    let mouseX = -100;
+    let mouseY = -100;
+    let cursorX = -100;
+    let cursorY = -100;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = `${mouseX}px`;
+      cursorDot.style.top = `${mouseY}px`;
+    });
+
+    function animateCursor() {
+      const dx = mouseX - cursorX;
+      const dy = mouseY - cursorY;
+      cursorX += dx * 0.12;
+      cursorY += dy * 0.12;
+
+      cursor.style.left = `${cursorX}px`;
+      cursor.style.top = `${cursorY}px`;
+
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    function setupCursorHover(elements) {
+      elements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.classList.add('hovered');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('hovered');
+        });
+      });
+    }
+    setupCursorHover(document.querySelectorAll('a, button, input, select, textarea, .work-card, .filter-btn'));
+
+    // Canvas Particle System
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let particles = [];
+    const particleCount = 60;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = Math.random() * 0.3 - 0.15;
+        this.speedY = Math.random() * 0.3 - 0.15;
+        const rand = Math.random();
+        if (rand < 0.7) {
+          this.color = 'rgba(89, 50, 115, ' + (Math.random() * 0.4 + 0.1) + ')';
+        } else {
+          this.color = 'rgba(217, 177, 143, ' + (Math.random() * 0.4 + 0.1) + ')';
+        }
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        const dx = mouseX - this.x;
+        const dy = mouseY - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 200) {
+          const force = (200 - dist) / 2000;
+          this.x -= dx * force;
+          this.y -= dy * force;
+        }
+
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.y < 0) this.y = canvas.height;
+        if (this.y > canvas.height) this.y = 0;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = this.size * 2;
+        ctx.shadowColor = this.color.includes('217') ? '#D9B18F' : '#593273';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Scroll effect on Header
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Services Grid Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        workCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filterValue === 'all' || category === filterValue) {
+            card.style.display = 'block';
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'scale(1)';
+            }, 50);
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              card.style.display = 'none';
+            }, 300);
+          }
+        });
+      });
+    });
+
+    // Gallery Configuration Array
+    // Khi bạn thêm ảnh mới vào thư mục "E:\\Qmonh\\gallery\\", hãy điền tên tệp của nó vào danh sách dưới đây:
+    const galleryImages = [
+      'gallery/1784193861164_4395834081409000063_4395834081409000063_5a06c851e3767ef2c57130e6880ca8e4.jpg',
+      'gallery/1784193861190_4395834081409000063_4395834081409000063_198272722882150f4b31dedf43580c9e.jpg',
+      'gallery/1784193861203_4395834081409000063_4395834081409000063_12b53970ae6ed7773de12c5300ab4e10.jpg',
+      'gallery/1784193861215_4395834081409000063_4395834081409000063_be5ddca2a79784bb764f2985c439392f.jpg',
+      'gallery/1784193861226_4395834081409000063_4395834081409000063_04199f3e6595d00d39e58b68b5bccd27.jpg',
+      'gallery/1784193861237_4395834081409000063_4395834081409000063_f3f009a77b2521c60a5968438569ac79.jpg',
+      'gallery/1784193861248_4395834081409000063_4395834081409000063_78196baefd62bfa7c3d410990438cc12.jpg',
+      'gallery/1784193861258_4395834081409000063_4395834081409000063_39e6b930c5248fa9e3205b84ba9ecc59.jpg',
+      'gallery/1784193861268_4395834081409000063_4395834081409000063_3dfb43fd5bd8dcece71f523bb080aec2.jpg',
+      'gallery/1784193861281_4395834081409000063_4395834081409000063_992ccf70ba45e83a7aae43e26272dd78.jpg',
+      'gallery/1784193861293_4395834081409000063_4395834081409000063_54ca6350daddd356e8545767d086562f.jpg',
+      'gallery/1784193861303_4395834081409000063_4395834081409000063_2a6ab9ca910208d988f57eead7680675.jpg',
+      'gallery/1784193861312_4395834081409000063_4395834081409000063_6790cf723eb6e5aa7787302c11a1e706.jpg',
+      'gallery/1784193861322_4395834081409000063_4395834081409000063_ed20c7c5e60703f185cd23999d904285.jpg',
+      'gallery/1784193861331_4395834081409000063_4395834081409000063_6de797a669bb82ac67538afd33f23350.jpg',
+      'gallery/1784193861341_4395834081409000063_4395834081409000063_d366463df44f61cc803b95c6659ef040.jpg',
+      'gallery/1784193861352_4395834081409000063_4395834081409000063_44113a047368eb36f8d0de4eabc1851a.jpg',
+      'gallery/1784193861361_4395834081409000063_4395834081409000063_f5cc81db9788df3e7dafd1c30c9bedbe.jpg',
+      'gallery/1784193861371_4395834081409000063_4395834081409000063_fb983bea37988f27ab6c86615b07566a.jpg',
+      'gallery/Anh 1.jpg',
+      'gallery/Anh 2.jpg'
+    ];
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    // Render Gallery Items from list
+    galleryImages.forEach(src => {
+      addGalleryItem(src);
+    });
+
+    function addGalleryItem(imgSrc) {
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+
+      const img = document.createElement('img');
+      img.src = imgSrc;
+      img.alt = 'Hình ảnh bộ sưu tập';
+      
+      // Fallback in case the image does not exist yet in the folder
+      img.onerror = () => {
+        item.style.display = 'none';
+      };
+      
+      item.appendChild(img);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'gallery-overlay';
+
+      const zoom = document.createElement('span');
+      zoom.className = 'gallery-zoom';
+      zoom.innerHTML = '<i class="ph ph-magnifying-glass-plus"></i>';
+      overlay.appendChild(zoom);
+
+      item.appendChild(overlay);
+
+      // Lightbox Trigger
+      item.addEventListener('click', () => openLightbox(imgSrc));
+
+      // Cursor hover binding
+      setupCursorHover([item, zoom]);
+
+      // Add to grid
+      galleryGrid.appendChild(item);
+    }
+
+    // Lightbox modal methods
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('show');
+    }
+
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('show'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightboxImg) {
+        lightbox.classList.remove('show');
+      }
+    });
+
+    // Form Submission & Success Popup
+    const contactForm = document.getElementById('contactForm');
+    const successPopup = document.getElementById('successPopup');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      successPopup.classList.add('show');
+      contactForm.reset();
+      setTimeout(() => {
+        successPopup.classList.remove('show');
+      }, 3000);
+    });
+
+    // Intersection Observer for scroll reveal animations
+    const revealOptions = {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, revealOptions);
+
+    const revealItems = document.querySelectorAll('.work-card, .gallery-item, .about-visual, .about-content, .contact-container, .section-title');
+
+    revealItems.forEach(item => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(30px)';
+      item.style.transition = 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+      revealObserver.observe(item);
+    });
+
+    const styleSheet = document.createElement("style");
+    styleSheet.innerText = `
+      .revealed {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+    `;
+    document.head.appendChild(styleSheet);
+  </script>
+</body>
+</html>
